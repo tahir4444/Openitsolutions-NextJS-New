@@ -1,0 +1,16 @@
+export const SITE_CONFIG = {
+  name: "Open IT Solutions",
+  tagline: "ENTERPRISE SOFTWARE & POS",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://openitsolutions.in",
+  email: "openitsolutions26@gmail.com",
+  phone: "+91-9310046457",
+  phoneHref: "tel:+919310046457",
+  whatsappBase: "https://wa.me/919310046457",
+  operatingHours: "Mon - Sat • 9:00 AM - 8:00 PM IST",
+  location: "India",
+  pdfProfilePath: "/assets/docs/OpenITSolutions_Company_Profile.pdf",
+} as const;
+
+export function getWhatsAppUrl(text: string): string {
+  return `${SITE_CONFIG.whatsappBase}?text=${encodeURIComponent(text)}`;
+}

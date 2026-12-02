@@ -1149,7 +1149,7 @@ export default function ProfileClient() {
         </section>
       </main>
 
-      <Footer />
+      <Footer variant="profile" />
     </ToastProvider>
   );
 }

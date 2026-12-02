@@ -1065,7 +1065,7 @@ export default function PortfolioClient() {
 
       {/* PROJECT ARCHITECTURAL DETAIL MODAL */}
       <div
-        className={`modal-overlay${selectedProject ? " active" : ""}`}
+        className={`portfolio-modal-overlay${selectedProject ? " active" : ""}`}
         id="projectModal"
         role="dialog"
         aria-modal="true"
@@ -1073,10 +1073,10 @@ export default function PortfolioClient() {
           if (e.target === e.currentTarget) setSelectedProjectId(null);
         }}
       >
-        <div className="modal-content">
+        <div className="portfolio-modal-card">
           <button
             type="button"
-            className="modal-close-btn"
+            className="modal-close-button"
             id="modalCloseBtn"
             aria-label="Close modal"
             onClick={() => setSelectedProjectId(null)}
@@ -1262,7 +1262,7 @@ export default function PortfolioClient() {
         </div>
       </div>
 
-      <Footer />
+      <Footer variant="portfolio" />
     </ToastProvider>
   );
 }

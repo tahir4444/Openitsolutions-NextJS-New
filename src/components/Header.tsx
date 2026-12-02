@@ -51,13 +51,9 @@ export default function Header({
       ? getWhatsAppUrl(
           "Hello Open IT Solutions, I reviewed your Portfolio and would like to discuss a project"
         )
-      : variant === "profile"
-        ? getWhatsAppUrl(
-            "Hello Open IT Solutions, I reviewed your Corporate Profile and would like to discuss a project"
-          )
-        : getWhatsAppUrl(
-            "Hello Open IT Solutions, I would like to discuss a software project"
-          );
+      : getWhatsAppUrl(
+          "Hello Open IT Solutions, I would like to discuss a software project"
+        );
 
   return (
     <>
@@ -279,16 +275,18 @@ export default function Header({
           )}
 
           <div className="nav-actions">
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hotline-link"
-              title={`Direct WhatsApp: ${SITE_CONFIG.phone}`}
-            >
-              <span className="hotline-dot" />
-              <span className="hotline-text">+91&#8209;9310046457</span>
-            </a>
+            {variant !== "profile" && (
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hotline-link"
+                title={`Direct WhatsApp: ${SITE_CONFIG.phone}`}
+              >
+                <span className="hotline-dot" />
+                <span className="hotline-text">+91&#8209;9310046457</span>
+              </a>
+            )}
 
             {variant !== "home" && (
               <a
@@ -303,17 +301,23 @@ export default function Header({
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span>PDF</span>
+                <span>{variant === "portfolio" ? "Profile PDF" : "Download PDF"}</span>
               </a>
             )}
 
-            <a href="#contact" className="btn btn-primary btn-sm">
-              <span>{variant === "home" ? "Get Free Quote" : "Request Quote"}</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </a>
+            {variant === "home" ? (
+              <a href="#contact" className="btn btn-primary btn-sm">
+                <span>Get Free Quote</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            ) : (
+              <a href="#contact" className="btn btn-primary btn-sm">
+                Work With Us
+              </a>
+            )}
 
             <button
               type="button"
@@ -354,9 +358,20 @@ export default function Header({
                 <polyline points="8 6 2 12 8 18" />
               </svg>
             </div>
-            <span style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-primary)" }}>
-              {SITE_CONFIG.name}
-            </span>
+            {variant === "home" ? (
+              <span style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-primary)" }}>
+                {SITE_CONFIG.name}
+              </span>
+            ) : (
+              <div className="brand-text">
+                <span className="brand-title" style={{ fontSize: "1.05rem" }}>
+                  {SITE_CONFIG.name}
+                </span>
+                <span className="brand-tld" style={{ fontSize: "0.62rem" }}>
+                  {subtitle}
+                </span>
+              </div>
+            )}
           </div>
           <button
             type="button"
@@ -370,7 +385,7 @@ export default function Header({
         </div>
 
         <div className="mobile-nav-links">
-          {variant === "home" ? (
+          {variant === "home" && (
             <>
               <a href="#services" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
                 Services &amp; Capabilities <span>&rsaquo;</span>
@@ -400,57 +415,132 @@ export default function Header({
                 Contact Us <span>&rsaquo;</span>
               </a>
             </>
-          ) : (
+          )}
+
+          {variant === "portfolio" && (
             <>
               <Link href="/" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
-                Home <span>&rsaquo;</span>
+                &larr; Back to Main Site
               </Link>
+              <Link href="/profile" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
+                Company Profile <span>&rsaquo;</span>
+              </Link>
+              <Link
+                href="/portfolio"
+                className="mobile-nav-link active"
+                onClick={() => setDrawerOpen(false)}
+              >
+                Portfolio Hub <span>&rsaquo;</span>
+              </Link>
+              <Link href="/#pos-ecosystem" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
+                POS Systems <span>&rsaquo;</span>
+              </Link>
+              <Link href="/#services" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
+                Engineering Practices <span>&rsaquo;</span>
+              </Link>
+              <a href="#testimonials" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
+                Client Reviews <span>&rsaquo;</span>
+              </a>
+              <a href="#contact" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
+                Contact &amp; Inquiries <span>&rsaquo;</span>
+              </a>
+            </>
+          )}
+
+          {variant === "profile" && (
+            <>
+              <Link href="/" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
+                &larr; Back to Main Site
+              </Link>
+              <a href="#overview" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
+                Company Overview <span>&rsaquo;</span>
+              </a>
+              <a href="#practices" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
+                Practice Areas <span>&rsaquo;</span>
+              </a>
               <Link href="/portfolio" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
                 Portfolio &amp; Case Studies <span>&rsaquo;</span>
               </Link>
-              <Link href="/profile" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
-                Corporate Profile <span>&rsaquo;</span>
-              </Link>
-              <Link href="/#pos-ecosystem" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
-                Smart POS Systems <span>&rsaquo;</span>
-              </Link>
-              <Link href="/#estimator" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
-                Cost &amp; Timeline Estimator <span>&rsaquo;</span>
-              </Link>
+              <a href="#tech-matrix" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
+                Technology Matrix <span>&rsaquo;</span>
+              </a>
+              <a href="#engagement" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
+                Engagement Models <span>&rsaquo;</span>
+              </a>
               <a href="#contact" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
-                Contact Us <span>&rsaquo;</span>
+                Contact &amp; Inquiries <span>&rsaquo;</span>
               </a>
             </>
           )}
         </div>
 
-        <div style={{ marginTop: "auto", paddingTop: 20, borderTop: "1px solid var(--border-subtle)" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 12 }}>
-            <a href={SITE_CONFIG.phoneHref} className="btn btn-secondary btn-sm" style={{ fontSize: "0.78rem" }}>
-              📞 Call Now
+        {variant === "home" ? (
+          <div style={{ marginTop: "auto", paddingTop: 20, borderTop: "1px solid var(--border-subtle)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 12 }}>
+              <a href={SITE_CONFIG.phoneHref} className="btn btn-secondary btn-sm" style={{ fontSize: "0.78rem" }}>
+                📞 Call Now
+              </a>
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline-glow btn-sm"
+                style={{ fontSize: "0.78rem" }}
+              >
+                💬 WhatsApp
+              </a>
+            </div>
+            <a
+              href="#contact"
+              className="btn btn-primary"
+              style={{ width: "100%", marginBottom: 12 }}
+              onClick={() => setDrawerOpen(false)}
+            >
+              Request Free Quote
+            </a>
+            <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", textAlign: "center" }}>
+              {SITE_CONFIG.email} &bull; {SITE_CONFIG.phone}
+            </p>
+          </div>
+        ) : (
+          <div style={{ marginTop: "auto", paddingTop: 20, borderTop: "1px solid var(--border-subtle)" }}>
+            <a
+              href={SITE_CONFIG.pdfProfilePath}
+              download="OpenITSolutions_Company_Profile.pdf"
+              className="btn btn-primary btn-sm"
+              style={{
+                width: "100%",
+                marginBottom: 10,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 8,
+              }}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download Profile PDF
             </a>
             <a
-              href={waUrl}
+              href={SITE_CONFIG.whatsappBase}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline-glow btn-sm"
-              style={{ fontSize: "0.78rem" }}
+              className="btn btn-secondary btn-sm"
+              style={{
+                width: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 6,
+              }}
             >
-              💬 WhatsApp
+              💬 WhatsApp Consultation
             </a>
           </div>
-          <a
-            href="#contact"
-            className="btn btn-primary"
-            style={{ width: "100%", marginBottom: 12 }}
-            onClick={() => setDrawerOpen(false)}
-          >
-            Request Free Quote
-          </a>
-          <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", textAlign: "center" }}>
-            {SITE_CONFIG.email} &bull; {SITE_CONFIG.phone}
-          </p>
-        </div>
+        )}
       </aside>
     </>
   );

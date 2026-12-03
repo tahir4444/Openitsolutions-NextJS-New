@@ -180,6 +180,22 @@ export function buildPageMetadata(key: PageKey): Metadata {
   };
 }
 
+export function getWebSiteJsonLd() {
+  const baseUrl = SITE_CONFIG.url.replace(/\/$/, "");
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_CONFIG.name,
+    alternateName: "openitsolutions.in",
+    url: `${baseUrl}/`,
+    publisher: {
+      "@type": "Organization",
+      name: SITE_CONFIG.name,
+      url: `${baseUrl}/`,
+    },
+  };
+}
+
 export function getGlobalJsonLd() {
   const baseUrl = SITE_CONFIG.url.replace(/\/$/, "");
   return {

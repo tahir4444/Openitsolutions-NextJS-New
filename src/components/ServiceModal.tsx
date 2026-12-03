@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, type ReactNode } from "react";
 
 export type ServiceKey =
@@ -9,6 +10,15 @@ export type ServiceKey =
   | "cms"
   | "pos"
   | "cloud";
+
+const SERVICE_PAGE_LINKS: Record<ServiceKey, { href: string; label: string }> = {
+  web: { href: "/custom-software", label: "Custom Software Page" },
+  mobile: { href: "/mobile-app-development", label: "Mobile Apps Page" },
+  ecommerce: { href: "/ecommerce-development", label: "E-Commerce Page" },
+  cms: { href: "/custom-software", label: "Custom Software Page" },
+  pos: { href: "/pos-software", label: "POS Systems Page" },
+  cloud: { href: "/custom-software", label: "Cloud & Software Page" },
+};
 
 interface ServiceDetail {
   title: string;
@@ -273,7 +283,27 @@ export default function ServiceModal({ serviceKey, onClose }: ServiceModalProps)
           {data?.title ?? "Service Architecture"}
         </h3>
         <div id="modalServiceContent">{data?.content}</div>
-        <div style={{ marginTop: 24, textAlign: "right" }}>
+        <div
+          style={{
+            marginTop: 24,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 10,
+          }}
+        >
+          {serviceKey ? (
+            <Link
+              href={SERVICE_PAGE_LINKS[serviceKey].href}
+              className="btn btn-secondary btn-sm"
+              onClick={onClose}
+            >
+              Explore {SERVICE_PAGE_LINKS[serviceKey].label} &rarr;
+            </Link>
+          ) : (
+            <span />
+          )}
           <a href="#contact" className="btn btn-primary btn-sm" onClick={onClose}>
             Consult With Architect &rarr;
           </a>

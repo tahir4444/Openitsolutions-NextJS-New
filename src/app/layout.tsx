@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import CookieConsent from "@/components/CookieConsent";
-import { buildPageMetadata, getGlobalJsonLd } from "@/lib/seo";
+import { buildPageMetadata, getGlobalJsonLd, getWebSiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -55,6 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const globalJsonLd = getGlobalJsonLd();
+  const webSiteJsonLd = getWebSiteJsonLd();
 
   return (
     <html
@@ -65,6 +66,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
         />
       </head>
       <body>

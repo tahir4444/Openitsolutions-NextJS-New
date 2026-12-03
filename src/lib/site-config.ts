@@ -18,7 +18,7 @@ export const CARD_CONTACT = {
   secondaryPhone: "+91-9319058952",
   secondaryPhoneRaw: "+919319058952",
   secondaryPhoneHref: "tel:+919319058952",
-  email: "connect@openitsolutions.in",
+  email: "contact@openitsolutions.in",
   whatsappBase: "https://wa.me/919212142645",
 } as const;
 

@@ -3657,3 +3657,683 @@ button, input, select, textarea {
     padding: 18px 12px;
   }
 }
+
+
+/* ==========================================================================
+   DIGITAL BUSINESS CARD (/card)
+   ========================================================================== */
+
+.dbc-page {
+  min-height: 100vh;
+  padding-bottom: 48px;
+}
+
+.dbc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dbc-topbar-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dbc-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 6px 10px;
+  border-radius: var(--radius-full);
+  transition: var(--transition-fast);
+}
+
+.dbc-back-link:hover {
+  background: var(--bg-tertiary);
+  color: var(--accent-blue);
+}
+
+.dbc-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dbc-icon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+}
+
+.dbc-icon-pill:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-1px);
+}
+
+.dbc-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Hero Card */
+.dbc-hero-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.dbc-card-banner {
+  height: 92px;
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 55%, #4f46e5 100%);
+  position: relative;
+}
+
+.dbc-card-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.22), transparent 55%);
+}
+
+.dbc-card-body {
+  padding: 0 24px 24px;
+}
+
+.dbc-identity-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: -34px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.dbc-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: var(--bg-secondary);
+  border: 3px solid var(--bg-secondary);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-blue);
+}
+
+.dbc-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.dbc-title-block {
+  margin-bottom: 20px;
+}
+
+.dbc-company-name {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.dbc-company-role {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: var(--gradient-cyan-blue);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dbc-company-bio {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.dbc-primary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dbc-btn-save {
+  grid-column: 1 / -1;
+  width: 100%;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 18px;
+  font-weight: 700;
+}
+
+.dbc-btn-secondary {
+  width: 100%;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  font-weight: 600;
+}
+
+/* Sections */
+.dbc-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dbc-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.dbc-section-header h2 {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dbc-section-header span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Quick Contact Grid */
+.dbc-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dbc-action-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+  min-width: 0;
+}
+
+.dbc-action-tile:hover {
+  border-color: var(--accent-blue);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.dbc-tile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dbc-icon-blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.dbc-icon-emerald {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.dbc-icon-purple {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.dbc-icon-cyan {
+  background: #f0f9ff;
+  color: #0284c7;
+}
+
+.dbc-icon-amber {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.dbc-tile-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dbc-tile-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dbc-tile-value {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Meta & Copy Strip */
+.dbc-meta-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.dbc-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.dbc-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.dbc-meta-item svg {
+  color: var(--accent-blue);
+  flex-shrink: 0;
+}
+
+.dbc-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dbc-copy-chip {
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.dbc-copy-chip:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: var(--accent-blue);
+}
+
+/* Services Showcase */
+.dbc-services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dbc-service-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+}
+
+.dbc-service-card:hover {
+  border-color: var(--accent-blue);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.dbc-service-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.dbc-service-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dbc-service-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.dbc-service-top h3 {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dbc-service-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.dbc-service-body p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.dbc-service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dbc-tag {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.dbc-service-arrow {
+  color: var(--text-muted);
+  align-self: center;
+  flex-shrink: 0;
+  transition: var(--transition-fast);
+}
+
+.dbc-service-card:hover .dbc-service-arrow {
+  color: var(--accent-blue);
+  transform: translateX(3px);
+}
+
+/* Explore More Links */
+.dbc-links-stack {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.dbc-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: var(--transition-fast);
+}
+
+.dbc-link-row:last-child {
+  border-bottom: none;
+}
+
+.dbc-link-row:hover {
+  background: var(--bg-primary);
+}
+
+.dbc-link-row strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dbc-link-row span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.dbc-row-arrow {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+}
+
+.dbc-footer {
+  text-align: center;
+  padding: 8px 0 16px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* QR Modal */
+.dbc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.dbc-modal {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dbc-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dbc-modal-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dbc-modal-header p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.dbc-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.dbc-modal-close:hover {
+  background: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.dbc-qr-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+}
+
+.dbc-qr-tab {
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.dbc-qr-tab.active {
+  background: var(--bg-secondary);
+  color: var(--accent-blue);
+  box-shadow: var(--shadow-sm);
+}
+
+.dbc-qr-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.dbc-qr-svg {
+  width: 220px;
+  height: 220px;
+}
+
+.dbc-qr-svg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dbc-qr-loading {
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.dbc-qr-caption {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.dbc-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dbc-modal-actions .btn {
+  justify-content: center;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .dbc-card-body {
+    padding: 0 18px 20px;
+  }
+  .dbc-company-name {
+    font-size: 1.42rem;
+  }
+  .dbc-quick-grid {
+    grid-template-columns: 1fr;
+  }
+  .dbc-primary-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dbc-service-arrow {
+    display: none;
+  }
+}

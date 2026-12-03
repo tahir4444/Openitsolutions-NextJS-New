@@ -116,6 +116,7 @@ export default function Footer({ variant = "home" }: FooterProps) {
               <Link href="/">Home</Link>
               <Link href="/profile">Company Profile</Link>
               <Link href="/portfolio">Portfolio</Link>
+              <Link href="/card">Digital Card</Link>
               <a href={SITE_CONFIG.pdfProfilePath} target="_blank" rel="noopener noreferrer">
                 PDF Profile
               </a>
@@ -387,6 +388,7 @@ export default function Footer({ variant = "home" }: FooterProps) {
           <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
             <Link href="/portfolio">Portfolio</Link>
             <Link href="/profile">Company Profile</Link>
+            <Link href="/card">Digital Card</Link>
             <a href={SITE_CONFIG.pdfProfilePath} target="_blank" rel="noopener noreferrer">
               Profile PDF
             </a>

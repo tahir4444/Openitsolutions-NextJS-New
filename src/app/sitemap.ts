@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
     { path: "/portfolio", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/profile", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/card", priority: 0.8, changeFrequency: "monthly" as const },
   ];
 
   return routes.map((route) => ({

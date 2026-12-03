@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "./site-config";
 
-type PageKey = "home" | "portfolio" | "profile";
+type PageKey = "home" | "portfolio" | "profile" | "card";
 
 interface PageMetaConfig {
   title: string;
@@ -69,6 +69,24 @@ const PAGE_METADATA: Record<PageKey, PageMetaConfig> = {
     path: "/profile",
     ogDescription:
       "Explore our proven engineering track record, enterprise web apps, mobile systems, and flagship offline-ready POS architectures.",
+  },
+  card: {
+    title: "Digital Business Card | Open IT Solutions (openitsolutions.in)",
+    description:
+      "Connect instantly with Open IT Solutions — save our contact (vCard), scan the QR code, or reach out via Call, WhatsApp, or Email for Website, Mobile App, Custom Software, and POS Systems.",
+    keywords: [
+      "Open IT Solutions",
+      "openitsolutions.in",
+      "Digital Business Card",
+      "Software Development India",
+      "Website Development",
+      "Mobile App Development",
+      "POS Systems",
+      "Custom Software Development",
+    ],
+    path: "/card",
+    ogDescription:
+      "One-tap contact card for Open IT Solutions — End-to-End Software, Web, Mobile Apps & Smart POS Systems.",
   },
 };
 

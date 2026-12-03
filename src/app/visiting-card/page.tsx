@@ -1,8 +1,21 @@
 import VisitingCardClient from "@/components/VisitingCardClient";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata("visitingCard");
 
 export default function VisitingCardPage() {
-  return <VisitingCardClient />;
+  const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Visiting Card", path: "/visiting-card" },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <VisitingCardClient />
+    </>
+  );
 }

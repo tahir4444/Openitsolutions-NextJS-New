@@ -1,8 +1,17 @@
 import HomeClient from "@/components/HomeClient";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, FAQ_ITEMS, getFaqJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata("home");
 
 export default function HomePage() {
-  return <HomeClient />;
+  const faqJsonLd = getFaqJsonLd(FAQ_ITEMS);
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <HomeClient />
+    </>
+  );
 }

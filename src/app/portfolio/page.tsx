@@ -1,5 +1,5 @@
 import PortfolioClient from "@/components/PortfolioClient";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata("portfolio");
 
@@ -18,11 +18,20 @@ const PORTFOLIO_JSON_LD = {
 };
 
 export default function PortfolioPage() {
+  const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Portfolio", path: "/portfolio" },
+  ]);
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(PORTFOLIO_JSON_LD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <PortfolioClient />
     </>

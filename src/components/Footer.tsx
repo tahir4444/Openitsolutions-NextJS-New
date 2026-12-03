@@ -297,11 +297,11 @@ export default function Footer({ variant = "home" }: FooterProps) {
           <div className="footer-col">
             <h4>Engineering Services</h4>
             <div className="footer-links">
-              <Link href="/#services">Custom Web Development</Link>
-              <Link href="/#services">iOS &amp; Android Apps</Link>
-              <Link href="/#services">E-Commerce Platforms</Link>
+              <Link href="/custom-software">Custom Web Development</Link>
+              <Link href="/mobile-app-development">iOS &amp; Android Apps</Link>
+              <Link href="/ecommerce-development">E-Commerce Platforms</Link>
               <Link href="/#services">Headless CMS Solutions</Link>
-              <Link href="/#pos-ecosystem">Smart Point of Sale (POS)</Link>
+              <Link href="/pos-software">Smart Point of Sale (POS)</Link>
               <Link href="/#services">Cloud &amp; DevOps</Link>
             </div>
           </div>
@@ -392,10 +392,10 @@ export default function Footer({ variant = "home" }: FooterProps) {
             <a href={SITE_CONFIG.pdfProfilePath} target="_blank" rel="noopener noreferrer">
               Profile PDF
             </a>
-            <Link href="/#contact">Privacy Policy</Link>
-            <Link href="/#contact">Terms of Engagement</Link>
-            <Link href="/#contact">IP Guarantee</Link>
-            <Link href="/#contact">Security Standards</Link>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms">Terms of Engagement</Link>
+            <Link href="/terms">IP Guarantee</Link>
+            <Link href="/privacy-policy">Security Standards</Link>
           </div>
         </div>
       </div>

@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "./site-config";
 
-type PageKey = "home" | "portfolio" | "profile" | "card" | "visitingCard";
+type PageKey =
+  | "home"
+  | "portfolio"
+  | "profile"
+  | "card"
+  | "visitingCard"
+  | "privacyPolicy"
+  | "terms";
 
 interface PageMetaConfig {
   title: string;
@@ -104,6 +111,35 @@ const PAGE_METADATA: Record<PageKey, PageMetaConfig> = {
     ogDescription:
       "Enterprise-grade Front & Back visiting card for Open IT Solutions with 300 DPI PNG download and QR code.",
   },
+  privacyPolicy: {
+    title: "Privacy Policy | Open IT Solutions",
+    description:
+      "Privacy Policy for Open IT Solutions (openitsolutions.in): how we collect, protect, and process project inquiry data under strict NDA and privacy standards.",
+    keywords: [
+      "Open IT Solutions Privacy Policy",
+      "Data Protection",
+      "NDA Policy",
+      "openitsolutions.in",
+    ],
+    path: "/privacy-policy",
+    ogDescription:
+      "Learn how Open IT Solutions safeguards client inquiries, project specifications, and personal data.",
+  },
+  terms: {
+    title: "Terms of Engagement & IP Guarantee | Open IT Solutions",
+    description:
+      "Terms of Engagement, 100% Intellectual Property ownership guarantee, SLA maintenance, and security standards at Open IT Solutions.",
+    keywords: [
+      "Open IT Solutions Terms",
+      "Terms of Engagement",
+      "IP Ownership Guarantee",
+      "Software SLA",
+      "openitsolutions.in",
+    ],
+    path: "/terms",
+    ogDescription:
+      "100% source code & IP ownership, transparent sprint milestones, and enterprise SLA terms at Open IT Solutions.",
+  },
 };
 
 export function buildPageMetadata(key: PageKey): Metadata {
@@ -128,10 +164,10 @@ export function buildPageMetadata(key: PageKey): Metadata {
       siteName: SITE_CONFIG.name,
       images: [
         {
-          url: `${baseUrl}/assets/icons/apple-touch-icon.png`,
-          width: 192,
-          height: 192,
-          alt: SITE_CONFIG.name,
+          url: `${baseUrl}/assets/og-banner.png`,
+          width: 1200,
+          height: 630,
+          alt: `${SITE_CONFIG.name} — Enterprise Software, Web, Mobile Apps & Smart POS Systems`,
         },
       ],
     },
@@ -139,7 +175,7 @@ export function buildPageMetadata(key: PageKey): Metadata {
       card: "summary_large_image",
       title: cfg.ogTitle || cfg.title,
       description: cfg.ogDescription || cfg.description,
-      images: [`${baseUrl}/assets/icons/apple-touch-icon.png`],
+      images: [`${baseUrl}/assets/og-banner.png`],
     },
   };
 }
@@ -152,7 +188,7 @@ export function getGlobalJsonLd() {
     name: SITE_CONFIG.name,
     url: `${baseUrl}/`,
     logo: `${baseUrl}/assets/icons/favicon.svg`,
-    image: `${baseUrl}/assets/icons/apple-touch-icon.png`,
+    image: `${baseUrl}/assets/og-banner.png`,
     description:
       "Full-cycle software engineering company delivering custom web applications, native & cross-platform mobile apps (iOS & Android), e-commerce, headless CMS, and smart cloud POS systems.",
     telephone: SITE_CONFIG.phone,
@@ -162,6 +198,7 @@ export function getGlobalJsonLd() {
       "@type": "PostalAddress",
       addressCountry: "IN",
     },
+    areaServed: ["IN", "US", "AE", "GB", "Worldwide"],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: [
@@ -175,5 +212,118 @@ export function getGlobalJsonLd() {
       opens: "09:00",
       closes: "20:00",
     },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Software Engineering & POS Services",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Smart Cloud & Offline-First POS Systems",
+            description:
+              "Retail & restaurant Point of Sale with ESC/POS thermal printing, barcode scanning, GST billing, and multi-store sync.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Custom Web Application Development",
+            description:
+              "Scalable React, Next.js, Node.js, and Python FastAPI web platforms, SaaS dashboards, and enterprise portals.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "iOS & Android Mobile App Development",
+            description:
+              "Cross-platform Flutter & React Native and native Swift/Kotlin mobile applications with offline sync and payment integrations.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "E-Commerce & Headless Commerce",
+            description:
+              "Enterprise Magento 2, WordPress WooCommerce, Shopify, and headless Next.js storefronts.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Enterprise Cloud & DevOps",
+            description:
+              "AWS, GCP, Cloudflare, Docker, Kubernetes, CI/CD pipelines, and security hardening.",
+          },
+        },
+      ],
+    },
+  };
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: "How long does it take to build an MVP web, mobile, or POS application?",
+    answer:
+      "A production-ready Startup MVP typically takes 4 to 6 weeks using our agile sprint framework. Larger multi-location POS deployments or complex enterprise marketplaces generally range between 8 and 14 weeks with bi-weekly live staging releases.",
+  },
+  {
+    question: "Do we own 100% of the source code and intellectual property?",
+    answer:
+      "Yes, unconditionally. Every client receives full repository ownership (GitHub/GitLab), intellectual property rights, cloud accounts, and clean architectural documentation with zero vendor lock-in or recurring licensing fees.",
+  },
+  {
+    question: "How does offline mode work when the store loses internet connection?",
+    answer:
+      "We employ a localized SQLite transaction queue right inside the POS terminal. When your internet goes down, cashiers can continue scanning, issuing cash receipts, and printing tickets without hesitation. The moment Wi-Fi or LAN reconnects, the system background-syncs all offline ledger records to the central cloud ERP with full cryptographic idempotency so no orders are ever duplicated or lost.",
+  },
+  {
+    question: "Do you assist with Google Play Store & Apple App Store submission?",
+    answer:
+      "Yes, end-to-end. We configure developer credentials, bundle identifiers, provisioning profiles, privacy policy compliance, app screenshots, and in-app purchase setups, handling the entire review process until your app is live and publicly downloadable.",
+  },
+  {
+    question: "What post-launch warranty and SLA support do you provide?",
+    answer:
+      "Every delivered project includes a complimentary 60-day bug warranty. For ongoing production environments, we provide comprehensive SLA maintenance plans covering 24/7 server monitoring, OS security patches, database backups, and dedicated engineer response within 1 hour.",
+  },
+];
+
+export function getFaqJsonLd(items: readonly FaqItem[] = FAQ_ITEMS) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function getBreadcrumbJsonLd(items: readonly { name: string; path: string }[]) {
+  const baseUrl = SITE_CONFIG.url.replace(/\/$/, "");
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.path === "/" ? `${baseUrl}/` : `${baseUrl}${item.path}`,
+    })),
   };
 }

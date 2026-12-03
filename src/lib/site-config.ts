@@ -11,6 +11,21 @@ export const SITE_CONFIG = {
   pdfProfilePath: "/assets/docs/OpenITSolutions_Company_Profile.pdf",
 } as const;
 
+export const CARD_CONTACT = {
+  primaryPhone: "+91-9212142645",
+  primaryPhoneRaw: "+919212142645",
+  primaryPhoneHref: "tel:+919212142645",
+  secondaryPhone: "+91-9319058952",
+  secondaryPhoneRaw: "+919319058952",
+  secondaryPhoneHref: "tel:+919319058952",
+  email: "connect@openitsolutions.in",
+  whatsappBase: "https://wa.me/919212142645",
+} as const;
+
 export function getWhatsAppUrl(text: string): string {
   return `${SITE_CONFIG.whatsappBase}?text=${encodeURIComponent(text)}`;
+}
+
+export function getCardWhatsAppUrl(text: string): string {
+  return `${CARD_CONTACT.whatsappBase}?text=${encodeURIComponent(text)}`;
 }

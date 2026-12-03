@@ -77,6 +77,17 @@ export async function createCsrfToken(secret: string): Promise<string> {
   return `${payload}.${sig}`;
 }
 
+export function getCsrfSecret(env: Env, request: Request): string | null {
+  const configured = env.CSRF_SECRET?.trim();
+  if (configured) return configured;
+
+  const hostname = new URL(request.url).hostname;
+  if (hostname === "localhost" || hostname === "127.0.0.1") {
+    return "openit-dev-csrf-secret";
+  }
+  return null;
+}
+
 export async function verifyCsrfToken(
   token: string | undefined | null,
   secret: string

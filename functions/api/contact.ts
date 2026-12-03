@@ -3,6 +3,7 @@ import {
   checkRateLimit,
   getClientIp,
   getCookie,
+  getCsrfSecret,
   hasSuspiciousPatterns,
   HONEYPOT_FIELDS,
   isIpBlocked,
@@ -53,7 +54,17 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
       );
     }
 
-    const secret = env.CSRF_SECRET || "openit-dev-csrf-secret";
+    const secret = getCsrfSecret(env, request);
+    if (!secret) {
+      logSecurityEvent("missing_csrf_secret", ip);
+      return jsonResponse(
+        {
+          success: false,
+          error: "Server security configuration error. Please contact us directly.",
+        },
+        500
+      );
+    }
     const csrfToken = sanitizeText(body.csrf_token);
     const cookieCsrf = getCookie(request.headers.get("cookie"), "oits_csrf_token");
     const csrfValid = await verifyCsrfToken(csrfToken, secret);

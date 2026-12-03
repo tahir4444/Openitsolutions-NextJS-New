@@ -3,16 +3,16 @@
 import Link from "next/link";
 import QRCode from "qrcode";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { CARD_CONTACT, SITE_CONFIG } from "@/lib/site-config";
 import { ToastProvider, useToast } from "./ToastProvider";
 
 const VC_INFO = {
   company: SITE_CONFIG.name,
   domain: "openitsolutions.in",
   tagline: "ENTERPRISE SOFTWARE & SMART POS",
-  primaryPhone: "+91-9212142645",
-  secondaryPhone: "+91-9319058952",
-  email: "connect@openitsolutions.in",
+  primaryPhone: CARD_CONTACT.primaryPhone,
+  secondaryPhone: CARD_CONTACT.secondaryPhone,
+  email: CARD_CONTACT.email,
   location: "India • Global Remote Delivery",
   services: [
     "Website Development",

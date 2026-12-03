@@ -1,7 +1,16 @@
-import { createCsrfToken, type PagesContext } from "../lib/security";
+import { createCsrfToken, getCsrfSecret, type PagesContext } from "../lib/security";
 
 export async function onRequestGet({ env, request }: PagesContext): Promise<Response> {
-  const secret = env.CSRF_SECRET || "openit-dev-csrf-secret";
+  const secret = getCsrfSecret(env, request);
+  if (!secret) {
+    return new Response(
+      JSON.stringify({ error: "Server security configuration error." }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+      }
+    );
+  }
   const token = await createCsrfToken(secret);
   const isHttps = new URL(request.url).protocol === "https:";
 

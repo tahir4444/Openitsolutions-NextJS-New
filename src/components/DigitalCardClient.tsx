@@ -3,23 +3,8 @@
 import Link from "next/link";
 import QRCode from "qrcode";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { CARD_CONTACT, getCardWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config";
 import { ToastProvider, useToast } from "./ToastProvider";
-
-const CARD_CONTACT = {
-  primaryPhone: "+91-9212142645",
-  primaryPhoneRaw: "+919212142645",
-  primaryPhoneHref: "tel:+919212142645",
-  secondaryPhone: "+91-9319058952",
-  secondaryPhoneRaw: "+919319058952",
-  secondaryPhoneHref: "tel:+919319058952",
-  email: "connect@openitsolutions.in",
-  whatsappBase: "https://wa.me/919212142645",
-} as const;
-
-function getCardWhatsAppUrl(text: string): string {
-  return `${CARD_CONTACT.whatsappBase}?text=${encodeURIComponent(text)}`;
-}
 
 interface ServiceItem {
   id: string;

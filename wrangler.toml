@@ -9,3 +9,7 @@ RESEND_FROM_NAME = "OpenITSolutions.in"
 ADMIN_EMAILS = "openitsolutions26@gmail.com,tahir4444@gmail.com,founder@openitsolutions.in"
 ADMIN_EMAIL = "openitsolutions26@gmail.com"
 ADMIN_NAME = "Open IT Solutions Team"
+
+[[kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "4fad3dd6904e40b9b45c1ded4ecc9834"

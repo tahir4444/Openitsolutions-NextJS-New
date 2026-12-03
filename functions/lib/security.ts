@@ -1,3 +1,8 @@
+export interface KVNamespaceLike {
+  get(key: string, type: "json"): Promise<unknown>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+}
+
 export interface Env {
   CSRF_SECRET?: string;
   BLOCKED_IPS?: string;
@@ -8,7 +13,15 @@ export interface Env {
   ADMIN_EMAILS?: string;
   ADMIN_EMAIL?: string;
   ADMIN_NAME?: string;
+  RATE_LIMIT_KV?: KVNamespaceLike;
 }
+
+export const SECURITY_API_HEADERS: Record<string, string> = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Cache-Control": "no-store",
+};
 
 export interface PagesContext {
   request: Request;
@@ -24,12 +37,16 @@ export const HONEYPOT_FIELDS = [
 ] as const;
 
 const CSRF_TTL_MS = 3600 * 1000;
-const MAX_SUBMISSIONS_PER_HOUR = 20;
-const MAX_SUBMISSIONS_PER_DAY = 100;
+const TEN_MIN_MS = 10 * 60 * 1000;
 const HOUR_MS = 3600 * 1000;
 const DAY_MS = 86400 * 1000;
+const MAX_SUBMISSIONS_PER_10MIN = 5;
+const MAX_SUBMISSIONS_PER_HOUR = 15;
+const MAX_SUBMISSIONS_PER_DAY = 50;
 
 interface RateEntry {
+  burstCount?: number;
+  burstReset?: number;
   hourlyCount: number;
   dailyCount: number;
   hourlyReset: number;
@@ -134,52 +151,127 @@ export function isIpBlocked(ip: string, blockedCsv?: string): boolean {
     .includes(ip);
 }
 
-export function checkRateLimit(ip: string): { allowed: boolean; reason?: string } {
+function evaluateRateEntry(entry: RateEntry | null, now: number): {
+  allowed: boolean;
+  reason?: string;
+  retryAfterSec?: number;
+  nextEntry: RateEntry;
+} {
+  const next: RateEntry = entry
+    ? { ...entry }
+    : {
+        burstCount: 0,
+        burstReset: now + TEN_MIN_MS,
+        hourlyCount: 0,
+        dailyCount: 0,
+        hourlyReset: now + HOUR_MS,
+        dailyReset: now + DAY_MS,
+        lastSeen: now,
+      };
+
+  if (!next.burstReset || now > next.burstReset) {
+    next.burstCount = 0;
+    next.burstReset = now + TEN_MIN_MS;
+  }
+  if (now > next.hourlyReset) {
+    next.hourlyCount = 0;
+    next.hourlyReset = now + HOUR_MS;
+  }
+  if (now > next.dailyReset) {
+    next.dailyCount = 0;
+    next.dailyReset = now + DAY_MS;
+  }
+
+  if ((next.burstCount ?? 0) >= MAX_SUBMISSIONS_PER_10MIN) {
+    return {
+      allowed: false,
+      reason: "Too many submissions in a short period. Please wait a few minutes.",
+      retryAfterSec: Math.max(1, Math.ceil((next.burstReset - now) / 1000)),
+      nextEntry: next,
+    };
+  }
+  if (next.hourlyCount >= MAX_SUBMISSIONS_PER_HOUR) {
+    return {
+      allowed: false,
+      reason: "Hourly submission limit exceeded. Please try again later.",
+      retryAfterSec: Math.max(1, Math.ceil((next.hourlyReset - now) / 1000)),
+      nextEntry: next,
+    };
+  }
+  if (next.dailyCount >= MAX_SUBMISSIONS_PER_DAY) {
+    return {
+      allowed: false,
+      reason: "Daily submission limit exceeded. Please try again tomorrow.",
+      retryAfterSec: Math.max(1, Math.ceil((next.dailyReset - now) / 1000)),
+      nextEntry: next,
+    };
+  }
+
+  next.burstCount = (next.burstCount ?? 0) + 1;
+  next.hourlyCount += 1;
+  next.dailyCount += 1;
+  next.lastSeen = now;
+  return { allowed: true, nextEntry: next };
+}
+
+export async function checkRateLimit(
+  ip: string,
+  env?: Env
+): Promise<{ allowed: boolean; reason?: string; retryAfterSec?: number }> {
   const now = Date.now();
+
+  if (env?.RATE_LIMIT_KV) {
+    const kvKey = `rl:contact:${ip}`;
+    const existing = (await env.RATE_LIMIT_KV.get(kvKey, "json").catch(() => null)) as RateEntry | null;
+    const result = evaluateRateEntry(existing, now);
+    if (result.allowed) {
+      await env.RATE_LIMIT_KV.put(kvKey, JSON.stringify(result.nextEntry), {
+        expirationTtl: 86400,
+      }).catch(() => {});
+    }
+    return { allowed: result.allowed, reason: result.reason, retryAfterSec: result.retryAfterSec };
+  }
+
   for (const [key, entry] of rateLimitStore.entries()) {
     if (now - entry.lastSeen > DAY_MS) {
       rateLimitStore.delete(key);
     }
   }
 
-  let entry = rateLimitStore.get(ip);
-  if (!entry) {
-    entry = {
-      hourlyCount: 0,
-      dailyCount: 0,
-      hourlyReset: now + HOUR_MS,
-      dailyReset: now + DAY_MS,
-      lastSeen: now,
-    };
-    rateLimitStore.set(ip, entry);
+  const result = evaluateRateEntry(rateLimitStore.get(ip) ?? null, now);
+  rateLimitStore.set(ip, result.nextEntry);
+  return { allowed: result.allowed, reason: result.reason, retryAfterSec: result.retryAfterSec };
+}
+
+export function isAllowedOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  const referer = request.headers.get("referer");
+  const candidate = origin || referer;
+  if (!candidate) return true;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    return false;
   }
 
-  if (now > entry.hourlyReset) {
-    entry.hourlyCount = 0;
-    entry.hourlyReset = now + HOUR_MS;
-  }
-  if (now > entry.dailyReset) {
-    entry.dailyCount = 0;
-    entry.dailyReset = now + DAY_MS;
+  const reqHost = new URL(request.url).hostname;
+  if (reqHost === "localhost" || reqHost === "127.0.0.1") {
+    return parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1";
   }
 
-  if (entry.hourlyCount >= MAX_SUBMISSIONS_PER_HOUR) {
-    return {
-      allowed: false,
-      reason: "Hourly submission limit exceeded. Please try again later.",
-    };
-  }
-  if (entry.dailyCount >= MAX_SUBMISSIONS_PER_DAY) {
-    return {
-      allowed: false,
-      reason: "Daily submission limit exceeded. Please try again tomorrow.",
-    };
-  }
+  return (
+    parsed.hostname === "openitsolutions.in" ||
+    parsed.hostname === "www.openitsolutions.in" ||
+    parsed.hostname === "openitsolutions-in-nextjs.pages.dev" ||
+    parsed.hostname.endsWith(".openitsolutions-in-nextjs.pages.dev") ||
+    parsed.hostname === reqHost
+  );
+}
 
-  entry.hourlyCount += 1;
-  entry.dailyCount += 1;
-  entry.lastSeen = now;
-  return { allowed: true };
+export function sanitizeSingleLine(value: unknown): string {
+  return sanitizeText(value).replace(/[\r\n]+/g, " ").trim();
 }
 
 export function sanitizeText(value: unknown): string {

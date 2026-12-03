@@ -1,13 +1,26 @@
-import { createCsrfToken, getCsrfSecret, type PagesContext } from "../lib/security";
+import {
+  createCsrfToken,
+  getCsrfSecret,
+  isAllowedOrigin,
+  SECURITY_API_HEADERS,
+  type PagesContext,
+} from "../lib/security";
 
 export async function onRequestGet({ env, request }: PagesContext): Promise<Response> {
+  if (!isAllowedOrigin(request)) {
+    return new Response(JSON.stringify({ error: "Forbidden origin." }), {
+      status: 403,
+      headers: { "Content-Type": "application/json", ...SECURITY_API_HEADERS },
+    });
+  }
+
   const secret = getCsrfSecret(env, request);
   if (!secret) {
     return new Response(
       JSON.stringify({ error: "Server security configuration error." }),
       {
         status: 500,
-        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+        headers: { "Content-Type": "application/json", ...SECURITY_API_HEADERS },
       }
     );
   }
@@ -18,7 +31,7 @@ export async function onRequestGet({ env, request }: PagesContext): Promise<Resp
     `oits_csrf_token=${encodeURIComponent(token)}`,
     "Path=/",
     "HttpOnly",
-    "SameSite=Lax",
+    "SameSite=Strict",
     "Max-Age=3600",
   ];
   if (isHttps) cookieParts.push("Secure");
@@ -28,7 +41,7 @@ export async function onRequestGet({ env, request }: PagesContext): Promise<Resp
     headers: {
       "Content-Type": "application/json",
       "Set-Cookie": cookieParts.join("; "),
-      "Cache-Control": "no-store",
+      ...SECURITY_API_HEADERS,
     },
   });
 }

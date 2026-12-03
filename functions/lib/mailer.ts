@@ -17,7 +17,6 @@ export interface LeadEmailData {
 const DEFAULT_RECIPIENTS = [
   "openitsolutions26@gmail.com",
   "tahir4444@gmail.com",
-  "ahmedindian7@gmail.com",
   "founder@openitsolutions.in",
 ];
 

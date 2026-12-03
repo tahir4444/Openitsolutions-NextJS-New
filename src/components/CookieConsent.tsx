@@ -25,10 +25,20 @@ function subscribeConsent(callback: () => void): () => void {
   };
 }
 
+function isGpcEnabled(): boolean {
+  try {
+    return Boolean(
+      (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl
+    );
+  } catch {
+    return false;
+  }
+}
+
 function getClientConsent(): ConsentState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return "unset";
+    if (!raw) return isGpcEnabled() ? "essential" : "unset";
     const parsed = JSON.parse(raw) as Partial<StoredConsent>;
     return parsed.analytics ? "accepted" : "essential";
   } catch {
@@ -178,14 +188,14 @@ export default function CookieConsent({
               margin: "0 0 12px",
             }}
           >
-            We use strictly necessary cookies (CSRF security) and optional analytics cookies. In
-            accordance with India&apos;s <strong>DPDP Act, 2023</strong>, you may accept all, use
-            essential cookies only, or withdraw consent anytime.{" "}
+            We use strictly necessary cookies (CSRF security) and optional analytics cookies. Under{" "}
+            <strong>India&apos;s DPDP Act, 2023</strong> and <strong>EU/UK GDPR &amp; ePrivacy</strong>,
+            non-essential cookies stay off unless you consent, and you may withdraw consent anytime.{" "}
             <Link
               href="/privacy-policy"
               style={{ color: "#38bdf8", textDecoration: "underline" }}
             >
-              Privacy &amp; DPDP Policy
+              Privacy, DPDP &amp; GDPR Policy
             </Link>
           </p>
 
@@ -251,17 +261,17 @@ export default function CookieConsent({
               type="button"
               onClick={handleEssentialOnly}
               style={{
-                padding: "8px 14px",
+                padding: "8px 16px",
                 borderRadius: 8,
-                border: "1px solid rgba(148, 163, 184, 0.4)",
-                background: "transparent",
-                color: "#e2e8f0",
+                border: "1px solid #475569",
+                background: "#1e293b",
+                color: "#ffffff",
                 fontSize: "0.82rem",
-                fontWeight: 600,
+                fontWeight: 700,
                 cursor: "pointer",
               }}
             >
-              Essential Only
+              Reject Non-Essential
             </button>
             {manageOpen ? (
               <button

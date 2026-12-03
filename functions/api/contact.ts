@@ -123,6 +123,16 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
       );
     }
 
+    if (body.consent_accepted !== true) {
+      return jsonResponse(
+        {
+          success: false,
+          error: "Please accept the Privacy, DPDP & GDPR Policy before submitting.",
+        },
+        400
+      );
+    }
+
     const name = sanitizeSingleLine(body.name);
     const email = sanitizeSingleLine(body.email);
     const phone = sanitizeSingleLine(body.phone);

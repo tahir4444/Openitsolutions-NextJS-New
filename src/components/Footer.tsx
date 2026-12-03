@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { getWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config";
-import { OPEN_COOKIE_SETTINGS_EVENT } from "./CookieConsent";
+import CookieSettingsButton from "./CookieSettingsButton";
 
 interface FooterProps {
   variant?: "home" | "portfolio" | "profile";
@@ -113,14 +113,14 @@ export default function Footer({ variant = "home" }: FooterProps) {
             <div>
               &copy; {year} Open IT Solutions (openitsolutions.in). All rights reserved.
             </div>
-            <div style={{ display: "flex", gap: 20 }}>
+            <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
               <Link href="/">Home</Link>
               <Link href="/profile">Company Profile</Link>
               <Link href="/portfolio">Portfolio</Link>
               <Link href="/card">Digital Card</Link>
-              <a href={SITE_CONFIG.pdfProfilePath} target="_blank" rel="noopener noreferrer">
-                PDF Profile
-              </a>
+              <Link href="/privacy-policy">Privacy &amp; DPDP</Link>
+              <Link href="/terms">Terms</Link>
+              <CookieSettingsButton />
               <a href="#contact">Contact</a>
             </div>
           </div>
@@ -235,10 +235,13 @@ export default function Footer({ variant = "home" }: FooterProps) {
             <div>
               &copy; {year} Open IT Solutions (openitsolutions.in). All rights reserved.
             </div>
-            <div style={{ display: "flex", gap: 20 }}>
+            <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
               <Link href="/">Home</Link>
               <Link href="/portfolio">Portfolio</Link>
               <Link href="/profile">Company Profile</Link>
+              <Link href="/privacy-policy">Privacy &amp; DPDP</Link>
+              <Link href="/terms">Terms</Link>
+              <CookieSettingsButton />
               <Link href="/#contact">Contact</Link>
             </div>
           </div>
@@ -396,20 +399,7 @@ export default function Footer({ variant = "home" }: FooterProps) {
             <Link href="/privacy-policy">Privacy &amp; DPDP Policy</Link>
             <Link href="/terms">Terms of Engagement</Link>
             <Link href="/terms">IP Guarantee</Link>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
-              style={{
-                background: "transparent",
-                border: "none",
-                padding: 0,
-                color: "inherit",
-                font: "inherit",
-                cursor: "pointer",
-              }}
-            >
-              Cookie Settings
-            </button>
+            <CookieSettingsButton />
           </div>
         </div>
       </div>

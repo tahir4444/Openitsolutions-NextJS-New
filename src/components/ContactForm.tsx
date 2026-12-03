@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { useToast } from "./ToastProvider";
@@ -46,6 +47,7 @@ export default function ContactForm({
   const [primaryService, setPrimaryService] = useState("POS Systems & Hardware");
   const [message, setMessage] = useState(() => preset?.message ?? "");
   const [honeypotWebsite, setHoneypotWebsite] = useState("");
+  const [consentAccepted, setConsentAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ text: string; ok: boolean } | null>(null);
 
@@ -77,6 +79,13 @@ export default function ContactForm({
       return;
     }
 
+    if (!consentAccepted) {
+      const msg = "Please accept the Privacy, DPDP & GDPR Policy to submit your inquiry.";
+      if (variant === "home") showNotification(msg, "error");
+      else setFeedback({ text: msg, ok: false });
+      return;
+    }
+
     setSubmitting(true);
 
     const payload =
@@ -89,6 +98,7 @@ export default function ContactForm({
             budget,
             services: selectedServices,
             message: message.trim(),
+            consent_accepted: consentAccepted,
             website: honeypotWebsite,
             csrf_token: csrfToken,
           }
@@ -98,6 +108,7 @@ export default function ContactForm({
             phone: phone.trim(),
             services: [primaryService],
             message: message.trim(),
+            consent_accepted: consentAccepted,
             company_tax_id: honeypotWebsite,
             csrf_token: csrfToken,
           };
@@ -133,6 +144,7 @@ export default function ContactForm({
         setSubject("");
         setMessage("");
         setSelectedServices([]);
+        setConsentAccepted(false);
       } else {
         const errMsg =
           data?.error ||
@@ -262,6 +274,40 @@ export default function ContactForm({
             onChange={(e) => setMessage(e.target.value)}
             required
           />
+        </div>
+
+        <div className="form-group" style={{ marginBottom: 18 }}>
+          <label
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              gap: 10,
+              fontSize: "0.82rem",
+              lineHeight: 1.5,
+              color: "var(--text-secondary)",
+              cursor: "pointer",
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={consentAccepted}
+              onChange={(e) => setConsentAccepted(e.target.checked)}
+              required
+              style={{ marginTop: 3, width: 16, height: 16, accentColor: "#2563eb", flexShrink: 0 }}
+            />
+            <span>
+              I explicitly consent to Open IT Solutions processing my inquiry data to respond to my
+              request, in accordance with the{" "}
+              <Link href="/privacy-policy" style={{ color: "var(--accent-blue)", textDecoration: "underline" }}>
+                Privacy, DPDP &amp; GDPR Policy
+              </Link>{" "}
+              and{" "}
+              <Link href="/terms" style={{ color: "var(--accent-blue)", textDecoration: "underline" }}>
+                Terms
+              </Link>
+              . *
+            </span>
+          </label>
         </div>
 
         <button
@@ -418,6 +464,40 @@ export default function ContactForm({
           value={message}
           onChange={(e) => setMessage(e.target.value)}
         />
+      </div>
+
+      <div className="form-group" style={{ marginBottom: 18 }}>
+        <label
+          style={{
+            display: "flex",
+            alignItems: "flex-start",
+            gap: 10,
+            fontSize: "0.82rem",
+            lineHeight: 1.5,
+            color: "var(--text-secondary)",
+            cursor: "pointer",
+          }}
+        >
+          <input
+            type="checkbox"
+            checked={consentAccepted}
+            onChange={(e) => setConsentAccepted(e.target.checked)}
+            required
+            style={{ marginTop: 3, width: 16, height: 16, accentColor: "#2563eb", flexShrink: 0 }}
+          />
+          <span>
+            I explicitly consent to Open IT Solutions processing my inquiry data to respond to my
+            request, in accordance with the{" "}
+            <Link href="/privacy-policy" style={{ color: "var(--accent-blue)", textDecoration: "underline" }}>
+              Privacy, DPDP &amp; GDPR Policy
+            </Link>{" "}
+            and{" "}
+            <Link href="/terms" style={{ color: "var(--accent-blue)", textDecoration: "underline" }}>
+              Terms
+            </Link>
+            . *
+          </span>
+        </label>
       </div>
 
       <button

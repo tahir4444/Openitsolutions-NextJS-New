@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { SITE_CONFIG } from "@/lib/site-config";
 import { useToast } from "./ToastProvider";
 
 const SERVICE_CHIPS = [
@@ -145,7 +146,7 @@ export default function ContactForm({
       }
     } catch {
       const netErr =
-        "Connection error. Please message us on WhatsApp (+91-9310046457) or email openitsolutions26@gmail.com directly.";
+        `Connection error. Please message us on WhatsApp (${SITE_CONFIG.phone}) or email ${SITE_CONFIG.email} directly.`;
       if (variant === "home") {
         showNotification(netErr, "error");
       } else {

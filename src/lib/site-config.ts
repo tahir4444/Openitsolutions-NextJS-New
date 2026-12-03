@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   name: "Open IT Solutions",
   tagline: "ENTERPRISE SOFTWARE & POS",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://openitsolutions.in",
-  email: "openitsolutions26@gmail.com",
+  email: "contact@openitsolutions.in",
   phone: "+91-9310046457",
   phoneHref: "tel:+919310046457",
   whatsappBase: "https://wa.me/919310046457",

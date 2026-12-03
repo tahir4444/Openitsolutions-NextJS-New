@@ -181,7 +181,7 @@ function buildClientAutoReplyHtml(lead: LeadEmailData): string {
         <table width='100%' border='0' cellpadding='0' cellspacing='0' style='margin-bottom: 28px;'>
           <tr>
             <td style='padding-right: 6px;' width='50%'><a href='https://wa.me/919310046457?text=Hello%20Open%20IT%20Solutions,%20I%20submitted%20an%20inquiry%20regarding%20${waSubject}' style='display: block; text-align: center; padding: 12px; background: #059669; border-radius: 8px; color: #ffffff; font-weight: 700; font-size: 13px; text-decoration: none;'>💬 WhatsApp Consultation</a></td>
-            <td style='padding-left: 6px;' width='50%'><a href='mailto:openitsolutions26@gmail.com' style='display: block; text-align: center; padding: 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; color: #0f172a; font-weight: 700; font-size: 13px; text-decoration: none;'>✉️ openitsolutions26@gmail.com</a></td>
+            <td style='padding-left: 6px;' width='50%'><a href='mailto:contact@openitsolutions.in' style='display: block; text-align: center; padding: 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; color: #0f172a; font-weight: 700; font-size: 13px; text-decoration: none;'>✉️ contact@openitsolutions.in</a></td>
           </tr>
         </table>
         <div style='border-top: 1px solid #f1f5f9; padding-top: 18px; font-size: 13.5px; color: #64748b;'>

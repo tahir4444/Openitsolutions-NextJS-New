@@ -23,7 +23,7 @@ const PAGE_METADATA: Record<PageKey, PageMetaConfig> = {
   home: {
     title: "Open IT Solutions | End-to-End Software, Web, Mobile App & POS Systems",
     description:
-      "Open IT Solutions delivers end-to-end custom web development, iOS & Android mobile apps, e-commerce platforms, headless CMS, and smart cloud POS systems. Contact: +91-9310046457, openitsolutions26@gmail.com",
+      "Open IT Solutions delivers end-to-end custom web development, iOS & Android mobile apps, e-commerce platforms, headless CMS, and smart cloud POS systems. Contact: +91-9310046457, contact@openitsolutions.in",
     keywords: [
       "End-to-End Software Development",
       "Custom Web Development",
@@ -45,7 +45,7 @@ const PAGE_METADATA: Record<PageKey, PageMetaConfig> = {
   portfolio: {
     title: "Client Portfolio & Engineering Case Studies | Open IT Solutions",
     description:
-      "Explore Open IT Solutions client engineering portfolio: Smart POS systems, enterprise Magento 2 & WooCommerce e-commerce, custom web apps, and Flutter mobile platforms. Contact: +91-9310046457, openitsolutions26@gmail.com",
+      "Explore Open IT Solutions client engineering portfolio: Smart POS systems, enterprise Magento 2 & WooCommerce e-commerce, custom web apps, and Flutter mobile platforms. Contact: +91-9310046457, contact@openitsolutions.in",
     keywords: [
       "Software Portfolio",
       "Case Studies",

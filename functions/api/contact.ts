@@ -139,7 +139,7 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
         {
           success: false,
           error:
-            "Unable to dispatch email right now. Please contact us on WhatsApp (+91-9310046457) or email openitsolutions26@gmail.com.",
+            "Unable to dispatch email right now. Please contact us on WhatsApp (+91-9310046457) or email contact@openitsolutions.in.",
         },
         500
       );
@@ -164,7 +164,7 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
       {
         success: false,
         error:
-          "An unexpected error occurred. Please contact us directly at openitsolutions26@gmail.com.",
+          "An unexpected error occurred. Please contact us directly at contact@openitsolutions.in.",
       },
       500
     );

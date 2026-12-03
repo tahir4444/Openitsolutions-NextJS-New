@@ -588,6 +588,14 @@ function DigitalCardInner() {
           </div>
 
           <div className="dbc-links-stack">
+            <Link href="/visiting-card" className="dbc-link-row">
+              <div>
+                <strong>Enterprise Visiting Card (Front &amp; Back)</strong>
+                <span>3D preview, 300 DPI PNG export &amp; print PDF</span>
+              </div>
+              <span className="dbc-row-arrow">&rarr;</span>
+            </Link>
+
             <Link href="/portfolio" className="dbc-link-row">
               <div>
                 <strong>Client Portfolio &amp; Case Studies</strong>

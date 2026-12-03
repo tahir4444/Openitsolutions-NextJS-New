@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "./site-config";
 
-type PageKey = "home" | "portfolio" | "profile" | "card";
+type PageKey = "home" | "portfolio" | "profile" | "card" | "visitingCard";
 
 interface PageMetaConfig {
   title: string;
@@ -87,6 +87,22 @@ const PAGE_METADATA: Record<PageKey, PageMetaConfig> = {
     path: "/card",
     ogDescription:
       "One-tap contact card for Open IT Solutions — End-to-End Software, Web, Mobile Apps & Smart POS Systems.",
+  },
+  visitingCard: {
+    title: "Enterprise Visiting Card | Open IT Solutions (openitsolutions.in)",
+    description:
+      "Print-ready, 300 DPI enterprise visiting card for Open IT Solutions — interactive Front & Back preview, PNG export, and PDF print layout.",
+    keywords: [
+      "Open IT Solutions",
+      "openitsolutions.in",
+      "Visiting Card",
+      "Enterprise Business Card",
+      "Software Development India",
+      "POS Systems",
+    ],
+    path: "/visiting-card",
+    ogDescription:
+      "Enterprise-grade Front & Back visiting card for Open IT Solutions with 300 DPI PNG download and QR code.",
   },
 };
 

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Outfit, Plus_Jakarta_Sans } from "next/font/google";
-import Script from "next/script";
+import CookieConsent from "@/components/CookieConsent";
 import { buildPageMetadata, getGlobalJsonLd } from "@/lib/seo";
 import "./globals.css";
 
@@ -68,22 +68,8 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {gaMeasurementId ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${gaMeasurementId}');`}
-            </Script>
-          </>
-        ) : null}
-
         {children}
+        <CookieConsent gaMeasurementId={gaMeasurementId} />
       </body>
     </html>
   );

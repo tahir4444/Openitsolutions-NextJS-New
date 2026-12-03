@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { getWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config";
+import { OPEN_COOKIE_SETTINGS_EVENT } from "./CookieConsent";
 
 interface FooterProps {
   variant?: "home" | "portfolio" | "profile";
@@ -392,10 +393,23 @@ export default function Footer({ variant = "home" }: FooterProps) {
             <a href={SITE_CONFIG.pdfProfilePath} target="_blank" rel="noopener noreferrer">
               Profile PDF
             </a>
-            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/privacy-policy">Privacy &amp; DPDP Policy</Link>
             <Link href="/terms">Terms of Engagement</Link>
             <Link href="/terms">IP Guarantee</Link>
-            <Link href="/privacy-policy">Security Standards</Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
+              style={{
+                background: "transparent",
+                border: "none",
+                padding: 0,
+                color: "inherit",
+                font: "inherit",
+                cursor: "pointer",
+              }}
+            >
+              Cookie Settings
+            </button>
           </div>
         </div>
       </div>

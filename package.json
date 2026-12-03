@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "pages:dev": "npm run build && wrangler pages dev out"
   },
   "dependencies": {
     "@types/qrcode": "^1.5.6",

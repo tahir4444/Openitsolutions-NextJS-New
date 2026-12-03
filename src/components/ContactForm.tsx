@@ -41,7 +41,7 @@ export default function ContactForm({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [budget, setBudget] = useState("$3,000 - $7,000");
+  const [budget, setBudget] = useState("$1,000 - $2,500");
   const [subject, setSubject] = useState(() => preset?.subject ?? "");
   const [primaryService, setPrimaryService] = useState("POS Systems & Hardware");
   const [message, setMessage] = useState(() => preset?.message ?? "");
@@ -383,12 +383,12 @@ export default function ContactForm({
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
           >
-            <option value="Under $3,000">Under $3,000 (MVP / Prototype)</option>
-            <option value="$3,000 - $7,000">$3,000 - $7,000 (Growth Phase)</option>
-            <option value="$7,000 - $15,000">
-              $7,000 - $15,000 (Scale &amp; POS Multi-Store)
+            <option value="Under $1,000">Under $1,000 (MVP / Starter)</option>
+            <option value="$1,000 - $2,500">$1,000 - $2,500 (Growth Phase)</option>
+            <option value="$2,500 - $5,000">
+              $2,500 - $5,000 (Scale &amp; POS Multi-Store)
             </option>
-            <option value="$15,000+">$15,000+ (Enterprise Infrastructure)</option>
+            <option value="$5,000+">$5,000+ (Enterprise Infrastructure)</option>
           </select>
         </div>
       </div>

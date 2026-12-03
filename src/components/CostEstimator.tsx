@@ -9,24 +9,24 @@ type FeatureKey = "auth" | "payments" | "realtime" | "hardware" | "cms" | "analy
 
 const ESTIMATOR_DATA = {
   platforms: {
-    web: { name: "Custom Web Application", basePrice: 2500, baseWeeks: 4 },
-    mobile: { name: "iOS & Android Mobile App", basePrice: 3800, baseWeeks: 6 },
-    ecommerce: { name: "E-Commerce Platform", basePrice: 3200, baseWeeks: 5 },
-    pos: { name: "Smart POS System & Hardware", basePrice: 4200, baseWeeks: 6 },
-    enterprise: { name: "Enterprise Cloud Suite", basePrice: 6500, baseWeeks: 8 },
+    web: { name: "Custom Web Application", basePrice: 900, baseWeeks: 4 },
+    mobile: { name: "iOS & Android Mobile App", basePrice: 1400, baseWeeks: 6 },
+    ecommerce: { name: "E-Commerce Platform", basePrice: 1100, baseWeeks: 5 },
+    pos: { name: "Smart POS System & Hardware", basePrice: 1500, baseWeeks: 6 },
+    enterprise: { name: "Enterprise Cloud Suite", basePrice: 2400, baseWeeks: 8 },
   },
   tiers: {
     mvp: { name: "Startup MVP", multiplier: 1.0, weeksAdd: 0 },
-    growth: { name: "Growth Business", multiplier: 1.6, weeksAdd: 3 },
-    enterprise: { name: "Enterprise Multi-Location", multiplier: 2.4, weeksAdd: 6 },
+    growth: { name: "Growth Business", multiplier: 1.4, weeksAdd: 3 },
+    enterprise: { name: "Enterprise Multi-Location", multiplier: 2.0, weeksAdd: 6 },
   },
   features: {
-    auth: { name: "Auth & RBAC Roles", price: 400, weeks: 1 },
-    payments: { name: "Payments / POS Terminal Sync", price: 650, weeks: 1 },
-    realtime: { name: "Realtime Sync & WebSockets", price: 800, weeks: 2 },
-    hardware: { name: "Thermal Printers & Barcodes", price: 950, weeks: 2 },
-    cms: { name: "Headless CMS Integration", price: 600, weeks: 1 },
-    analytics: { name: "AI & Telemetry Analytics", price: 850, weeks: 2 },
+    auth: { name: "Auth & RBAC Roles", price: 150, weeks: 1 },
+    payments: { name: "Payments / POS Terminal Sync", price: 250, weeks: 1 },
+    realtime: { name: "Realtime Sync & WebSockets", price: 300, weeks: 2 },
+    hardware: { name: "Thermal Printers & Barcodes", price: 350, weeks: 2 },
+    cms: { name: "Headless CMS Integration", price: 200, weeks: 1 },
+    analytics: { name: "AI & Telemetry Analytics", price: 300, weeks: 2 },
   },
 } as const;
 

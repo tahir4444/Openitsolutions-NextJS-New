@@ -3,8 +3,23 @@
 import Link from "next/link";
 import QRCode from "qrcode";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { getWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "@/lib/site-config";
 import { ToastProvider, useToast } from "./ToastProvider";
+
+const CARD_CONTACT = {
+  primaryPhone: "+91-9212142645",
+  primaryPhoneRaw: "+919212142645",
+  primaryPhoneHref: "tel:+919212142645",
+  secondaryPhone: "+91-9319058952",
+  secondaryPhoneRaw: "+919319058952",
+  secondaryPhoneHref: "tel:+919319058952",
+  email: "connect@openitsolutions.in",
+  whatsappBase: "https://wa.me/919212142645",
+} as const;
+
+function getCardWhatsAppUrl(text: string): string {
+  return `${CARD_CONTACT.whatsappBase}?text=${encodeURIComponent(text)}`;
+}
 
 interface ServiceItem {
   id: string;
@@ -99,15 +114,15 @@ const SERVICES: ServiceItem[] = [
 
 function buildVCardString(): string {
   const cleanUrl = SITE_CONFIG.url.replace(/\/$/, "");
-  const cleanPhone = SITE_CONFIG.phone.replace(/[^+\d]/g, "");
   return [
     "BEGIN:VCARD",
     "VERSION:3.0",
     `FN:${SITE_CONFIG.name}`,
     `ORG:${SITE_CONFIG.name}`,
     "TITLE:End-to-End Software, Web, Mobile & POS Development",
-    `TEL;TYPE=WORK,VOICE:${cleanPhone}`,
-    `EMAIL;TYPE=WORK,INTERNET:${SITE_CONFIG.email}`,
+    `TEL;TYPE=WORK,VOICE:${CARD_CONTACT.primaryPhoneRaw}`,
+    `TEL;TYPE=CELL,VOICE:${CARD_CONTACT.secondaryPhoneRaw}`,
+    `EMAIL;TYPE=WORK,INTERNET:${CARD_CONTACT.email}`,
     `URL:${cleanUrl}`,
     `ADR;TYPE=WORK:;;;;;;${SITE_CONFIG.location}`,
     "NOTE:End-to-end software development, website development, mobile apps, custom software, and smart POS systems (openitsolutions.in).",
@@ -231,7 +246,7 @@ function DigitalCardInner() {
     showNotification("QR code SVG downloaded!", "success");
   }, [qrSvg, qrMode, showNotification]);
 
-  const waGeneralUrl = getWhatsAppUrl(
+  const waGeneralUrl = getCardWhatsAppUrl(
     "Hello Open IT Solutions, I found your Digital Business Card and would like to discuss a project."
   );
 
@@ -380,15 +395,27 @@ function DigitalCardInner() {
           </div>
 
           <div className="dbc-quick-grid">
-            <a href={SITE_CONFIG.phoneHref} className="dbc-action-tile">
+            <a href={CARD_CONTACT.primaryPhoneHref} className="dbc-action-tile">
               <div className="dbc-tile-icon dbc-icon-blue">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
               </div>
               <div className="dbc-tile-content">
-                <span className="dbc-tile-label">Call</span>
-                <span className="dbc-tile-value">{SITE_CONFIG.phone}</span>
+                <span className="dbc-tile-label">Call Primary</span>
+                <span className="dbc-tile-value">{CARD_CONTACT.primaryPhone}</span>
+              </div>
+            </a>
+
+            <a href={CARD_CONTACT.secondaryPhoneHref} className="dbc-action-tile">
+              <div className="dbc-tile-icon dbc-icon-blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div className="dbc-tile-content">
+                <span className="dbc-tile-label">Call Secondary</span>
+                <span className="dbc-tile-value">{CARD_CONTACT.secondaryPhone}</span>
               </div>
             </a>
 
@@ -409,7 +436,7 @@ function DigitalCardInner() {
               </div>
             </a>
 
-            <a href={`mailto:${SITE_CONFIG.email}`} className="dbc-action-tile">
+            <a href={`mailto:${CARD_CONTACT.email}`} className="dbc-action-tile">
               <div className="dbc-tile-icon dbc-icon-purple">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -418,7 +445,7 @@ function DigitalCardInner() {
               </div>
               <div className="dbc-tile-content">
                 <span className="dbc-tile-label">Email</span>
-                <span className="dbc-tile-value">{SITE_CONFIG.email}</span>
+                <span className="dbc-tile-value">{CARD_CONTACT.email}</span>
               </div>
             </a>
 
@@ -433,6 +460,21 @@ function DigitalCardInner() {
               <div className="dbc-tile-content">
                 <span className="dbc-tile-label">Website</span>
                 <span className="dbc-tile-value">openitsolutions.in</span>
+              </div>
+            </Link>
+
+            <Link href="/#contact" className="dbc-action-tile">
+              <div className="dbc-tile-icon dbc-icon-amber">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <div className="dbc-tile-content">
+                <span className="dbc-tile-label">Consultation</span>
+                <span className="dbc-tile-value">Request a Quote</span>
               </div>
             </Link>
           </div>
@@ -460,14 +502,21 @@ function DigitalCardInner() {
               <button
                 type="button"
                 className="dbc-copy-chip"
-                onClick={() => copyToClipboard(SITE_CONFIG.phone, "Phone number")}
+                onClick={() => copyToClipboard(CARD_CONTACT.primaryPhone, "Primary phone")}
               >
-                <span>{copiedField === "Phone number" ? "Copied!" : "Copy Phone"}</span>
+                <span>{copiedField === "Primary phone" ? "Copied!" : `Copy ${CARD_CONTACT.primaryPhone}`}</span>
               </button>
               <button
                 type="button"
                 className="dbc-copy-chip"
-                onClick={() => copyToClipboard(SITE_CONFIG.email, "Email address")}
+                onClick={() => copyToClipboard(CARD_CONTACT.secondaryPhone, "Secondary phone")}
+              >
+                <span>{copiedField === "Secondary phone" ? "Copied!" : `Copy ${CARD_CONTACT.secondaryPhone}`}</span>
+              </button>
+              <button
+                type="button"
+                className="dbc-copy-chip"
+                onClick={() => copyToClipboard(CARD_CONTACT.email, "Email address")}
               >
                 <span>{copiedField === "Email address" ? "Copied!" : "Copy Email"}</span>
               </button>
@@ -491,7 +540,7 @@ function DigitalCardInner() {
 
           <div className="dbc-services-list">
             {SERVICES.map((service) => {
-              const serviceWaUrl = getWhatsAppUrl(
+              const serviceWaUrl = getCardWhatsAppUrl(
                 `Hello Open IT Solutions, I'm interested in ${service.title}. Please share more details.`
               );
               return (

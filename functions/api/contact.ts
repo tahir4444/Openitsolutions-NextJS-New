@@ -216,7 +216,7 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
       lead_id: leadId,
       provider: sendResult.provider,
       message:
-        "Thank you! Your project inquiry has been received. Our solutions architect will contact you within 2 business hours.",
+        "Thank you! Your project inquiry has been received. Our team will contact you within 2 business hours.",
     });
   } catch (err) {
     console.error("Contact API unexpected error:", err);

@@ -396,7 +396,7 @@ export default function ContactForm({
             type="email"
             id="clientEmail"
             className="form-input"
-            placeholder="david@company.com"
+            placeholder="name@company.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -509,7 +509,7 @@ export default function ContactForm({
         style={{ width: "100%" }}
         disabled={submitting}
       >
-        <span>{submitting ? "Transmitting Inquiry..." : "Submit Project RFP"}</span>
+        <span>{submitting ? "Sending Inquiry..." : "Send Inquiry"}</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <line x1="22" y1="2" x2="11" y2="13" />
           <polygon points="22 2 15 22 11 13 2 9 22 2" />
@@ -524,7 +524,7 @@ export default function ContactForm({
           marginTop: 14,
         }}
       >
-        🛡️ No spam ever. We reply within 2 business hours with technical insights.
+        No spam ever. We typically reply within 2 business hours.
       </p>
     </form>
   );

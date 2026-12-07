@@ -169,7 +169,7 @@ function buildClientAutoReplyHtml(lead: LeadEmailData): string {
           <tr>
             <td style='padding: 16px 20px;'>
               <div style='font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #1d4ed8; margin-bottom: 4px;'>Response SLA Commitment</div>
-              <div style='font-size: 13.5px; color: #1e293b; line-height: 1.6;'>Our Principal Solutions Architect is currently reviewing your technical requirements and will reach out with preliminary architectural scope and feasibility within <strong>2 business hours</strong>.</div>
+              <div style='font-size: 13.5px; color: #1e293b; line-height: 1.6;'>Our team is reviewing your project requirements and will reach out with next steps and a preliminary estimate within <strong>2 business hours</strong>.</div>
             </td>
           </tr>
         </table>
@@ -186,7 +186,7 @@ function buildClientAutoReplyHtml(lead: LeadEmailData): string {
         </table>
         <div style='border-top: 1px solid #f1f5f9; padding-top: 18px; font-size: 13.5px; color: #64748b;'>
           Warm regards,<br>
-          <strong style='color: #0f172a; font-size: 14.5px;'>Solutions Architecture &amp; Engineering Squad</strong><br>
+          <strong style='color: #0f172a; font-size: 14.5px;'>Open IT Solutions Team</strong><br>
           <span>Open IT Solutions &bull; <a href='https://openitsolutions.in' style='color: #2563eb; text-decoration: none; font-weight: 600;'>openitsolutions.in</a></span>
         </div>
       </td>

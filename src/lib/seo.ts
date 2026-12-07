@@ -301,7 +301,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How does offline mode work when the store loses internet connection?",
     answer:
-      "We employ a localized SQLite transaction queue right inside the POS terminal. When your internet goes down, cashiers can continue scanning, issuing cash receipts, and printing tickets without hesitation. The moment Wi-Fi or LAN reconnects, the system background-syncs all offline ledger records to the central cloud ERP with full cryptographic idempotency so no orders are ever duplicated or lost.",
+      "We use a local SQLite transaction queue inside the POS terminal. When your internet goes down, cashiers can keep scanning, billing, and printing receipts normally. Once Wi-Fi or LAN reconnects, the system syncs all offline bills to the cloud with duplicate-safe checks so no orders are lost or double-counted.",
   },
   {
     question: "Do you assist with Google Play Store & Apple App Store submission?",

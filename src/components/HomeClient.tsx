@@ -120,14 +120,14 @@ export default function HomeClient() {
               </a>
 
               <h1 className="hero-title">
-                Engineering <span className="highlight">Mission-Critical Systems</span> for Modern
-                Enterprises.
+                Custom <span className="highlight">Web, Mobile &amp; POS Software</span> Built for
+                Growing Businesses.
               </h1>
 
               <p className="hero-desc">
-                We architect high-performance custom web applications, cross-platform mobile apps,
-                and offline-first cloud POS ecosystems with hardware integration. Built for
-                reliability, speed, and zero downtime.
+                We design and build custom web applications, Android &amp; iOS apps, e-commerce
+                storefronts, and offline-ready POS systems with thermal printer &amp; barcode
+                integration.
               </p>
 
               <div className="hero-actions">
@@ -146,22 +146,22 @@ export default function HomeClient() {
               <div className="hero-proof-bar">
                 <div className="proof-item">
                   <span className="proof-val">50+</span>
-                  <span className="proof-lbl">Deliveries</span>
+                  <span className="proof-lbl">Projects</span>
                 </div>
                 <div className="proof-sep" />
                 <div className="proof-item">
-                  <span className="proof-val">99.99%</span>
-                  <span className="proof-lbl">SLA Uptime</span>
+                  <span className="proof-val">99.9%</span>
+                  <span className="proof-lbl">Uptime Target</span>
                 </div>
                 <div className="proof-sep" />
                 <div className="proof-item">
-                  <span className="proof-val">&lt; 15ms</span>
-                  <span className="proof-lbl">Latency</span>
+                  <span className="proof-val">24/7</span>
+                  <span className="proof-lbl">Support SLA</span>
                 </div>
                 <div className="proof-sep" />
                 <div className="proof-item">
                   <span className="proof-val">100%</span>
-                  <span className="proof-lbl">IP Ownership</span>
+                  <span className="proof-lbl">Code Ownership</span>
                 </div>
               </div>
             </div>

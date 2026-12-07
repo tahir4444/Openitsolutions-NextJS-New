@@ -42,7 +42,7 @@ export default function ContactForm({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [budget, setBudget] = useState("$1,000 - $2,500");
+  const [budget, setBudget] = useState("₹25,000 - ₹75,000");
   const [subject, setSubject] = useState(() => preset?.subject ?? "");
   const [primaryService, setPrimaryService] = useState("POS Systems & Hardware");
   const [message, setMessage] = useState(() => preset?.message ?? "");
@@ -429,12 +429,14 @@ export default function ContactForm({
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
           >
-            <option value="Under $1,000">Under $1,000 (MVP / Starter)</option>
-            <option value="$1,000 - $2,500">$1,000 - $2,500 (Growth Phase)</option>
-            <option value="$2,500 - $5,000">
-              $2,500 - $5,000 (Scale &amp; POS Multi-Store)
+            <option value="Under ₹25,000">Under ₹25,000 (MVP / Starter Website)</option>
+            <option value="₹25,000 - ₹75,000">
+              ₹25,000 - ₹75,000 (Business Web / Mobile App)
             </option>
-            <option value="$5,000+">$5,000+ (Enterprise Infrastructure)</option>
+            <option value="₹75,000 - ₹2,00,000">
+              ₹75,000 - ₹2,00,000 (E-Commerce / Smart POS)
+            </option>
+            <option value="₹2,00,000+">₹2,00,000+ (Enterprise &amp; Multi-Store Suite)</option>
           </select>
         </div>
       </div>

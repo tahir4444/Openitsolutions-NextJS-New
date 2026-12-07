@@ -9,11 +9,11 @@ type FeatureKey = "auth" | "payments" | "realtime" | "hardware" | "cms" | "analy
 
 const ESTIMATOR_DATA = {
   platforms: {
-    web: { name: "Custom Web Application", basePrice: 900, baseWeeks: 4 },
-    mobile: { name: "iOS & Android Mobile App", basePrice: 1400, baseWeeks: 6 },
-    ecommerce: { name: "E-Commerce Platform", basePrice: 1100, baseWeeks: 5 },
-    pos: { name: "Smart POS System & Hardware", basePrice: 1500, baseWeeks: 6 },
-    enterprise: { name: "Enterprise Cloud Suite", basePrice: 2400, baseWeeks: 8 },
+    web: { name: "Custom Web Application", basePrice: 22000, baseWeeks: 4 },
+    mobile: { name: "iOS & Android Mobile App", basePrice: 38000, baseWeeks: 6 },
+    ecommerce: { name: "E-Commerce Platform", basePrice: 28000, baseWeeks: 5 },
+    pos: { name: "Smart POS System & Hardware", basePrice: 35000, baseWeeks: 6 },
+    enterprise: { name: "Enterprise Cloud Suite", basePrice: 65000, baseWeeks: 8 },
   },
   tiers: {
     mvp: { name: "Startup MVP", multiplier: 1.0, weeksAdd: 0 },
@@ -21,12 +21,12 @@ const ESTIMATOR_DATA = {
     enterprise: { name: "Enterprise Multi-Location", multiplier: 2.0, weeksAdd: 6 },
   },
   features: {
-    auth: { name: "Auth & RBAC Roles", price: 150, weeks: 1 },
-    payments: { name: "Payments / POS Terminal Sync", price: 250, weeks: 1 },
-    realtime: { name: "Realtime Sync & WebSockets", price: 300, weeks: 2 },
-    hardware: { name: "Thermal Printers & Barcodes", price: 350, weeks: 2 },
-    cms: { name: "Headless CMS Integration", price: 200, weeks: 1 },
-    analytics: { name: "AI & Telemetry Analytics", price: 300, weeks: 2 },
+    auth: { name: "Auth & RBAC Roles", price: 4000, weeks: 1 },
+    payments: { name: "Payments / POS Terminal Sync", price: 5000, weeks: 1 },
+    realtime: { name: "Realtime Sync & WebSockets", price: 8000, weeks: 2 },
+    hardware: { name: "Thermal Printers & Barcodes", price: 10000, weeks: 2 },
+    cms: { name: "Headless CMS Integration", price: 6000, weeks: 1 },
+    analytics: { name: "AI & Telemetry Analytics", price: 9000, weeks: 2 },
   },
 } as const;
 
@@ -61,8 +61,8 @@ export default function CostEstimator({ onTransferToQuote }: CostEstimatorProps)
     });
 
     const rawCost = (platform.basePrice + featureTotal) * tier.multiplier;
-    const minPrice = Math.round((rawCost * 0.9) / 100) * 100;
-    const maxPrice = Math.round((rawCost * 1.2) / 100) * 100;
+    const minPrice = Math.round((rawCost * 0.9) / 1000) * 1000;
+    const maxPrice = Math.round((rawCost * 1.2) / 1000) * 1000;
 
     const totalWeeks = Math.max(
       3,
@@ -72,7 +72,7 @@ export default function CostEstimator({ onTransferToQuote }: CostEstimatorProps)
     const maxWeeks = totalWeeks + 2;
 
     return {
-      priceRange: `$${minPrice.toLocaleString()} - $${maxPrice.toLocaleString()}`,
+      priceRange: `₹${minPrice.toLocaleString("en-IN")} - ₹${maxPrice.toLocaleString("en-IN")}`,
       timelineRange: `${minWeeks} - ${maxWeeks} Weeks`,
       platformName: platform.name,
       tierName: tier.name,
@@ -274,7 +274,7 @@ export default function CostEstimator({ onTransferToQuote }: CostEstimatorProps)
             </div>
 
             <div className="price-display">
-              <div className="price-title">Ballpark Estimate (USD)</div>
+              <div className="price-title">Ballpark Estimate (INR)</div>
               <div className="price-range" id="estimatedPrice">
                 {estimate.priceRange}
               </div>

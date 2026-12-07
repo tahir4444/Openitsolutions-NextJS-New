@@ -149,7 +149,7 @@ export default function ContactForm({
         const errMsg =
           data?.error ||
           data?.message ||
-          "Submission failed. Please call or WhatsApp us at +91-9310046457.";
+          `Submission failed. Please call or WhatsApp us at ${SITE_CONFIG.phone}.`;
         if (variant === "home") {
           showNotification(errMsg, "error");
         } else {

@@ -180,7 +180,7 @@ function buildClientAutoReplyHtml(lead: LeadEmailData): string {
         </table>
         <table width='100%' border='0' cellpadding='0' cellspacing='0' style='margin-bottom: 28px;'>
           <tr>
-            <td style='padding-right: 6px;' width='50%'><a href='https://wa.me/919310046457?text=Hello%20Open%20IT%20Solutions,%20I%20submitted%20an%20inquiry%20regarding%20${waSubject}' style='display: block; text-align: center; padding: 12px; background: #059669; border-radius: 8px; color: #ffffff; font-weight: 700; font-size: 13px; text-decoration: none;'>💬 WhatsApp Consultation</a></td>
+            <td style='padding-right: 6px;' width='50%'><a href='https://wa.me/919212142645?text=Hello%20Open%20IT%20Solutions,%20I%20submitted%20an%20inquiry%20regarding%20${waSubject}' style='display: block; text-align: center; padding: 12px; background: #059669; border-radius: 8px; color: #ffffff; font-weight: 700; font-size: 13px; text-decoration: none;'>💬 WhatsApp Consultation</a></td>
             <td style='padding-left: 6px;' width='50%'><a href='mailto:contact@openitsolutions.in' style='display: block; text-align: center; padding: 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; color: #0f172a; font-weight: 700; font-size: 13px; text-decoration: none;'>✉️ contact@openitsolutions.in</a></td>
           </tr>
         </table>
@@ -193,7 +193,7 @@ function buildClientAutoReplyHtml(lead: LeadEmailData): string {
     </tr>
     <tr>
       <td style='padding: 20px 32px; background-color: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; text-align: center; line-height: 1.6;'>
-        <div>&copy; ${year} Open IT Solutions. All rights reserved. &bull; +91-9310046457</div>
+        <div>&copy; ${year} Open IT Solutions. All rights reserved. &bull; +91-9212142645</div>
         <div style='font-size: 11px; color: #94a3b8; margin-top: 4px;'>This message is intended exclusively for ${clientEmail}.</div>
       </td>
     </tr>

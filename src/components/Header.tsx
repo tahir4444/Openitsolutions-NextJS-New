@@ -284,7 +284,7 @@ export default function Header({
                 title={`Direct WhatsApp: ${SITE_CONFIG.phone}`}
               >
                 <span className="hotline-dot" />
-                <span className="hotline-text">+91&#8209;9310046457</span>
+                <span className="hotline-text">+91&#8209;9212142645</span>
               </a>
             )}
 

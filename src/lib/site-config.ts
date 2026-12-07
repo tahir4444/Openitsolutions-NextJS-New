@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   phoneHref: "tel:+919212142645",
   whatsappBase: "https://wa.me/919212142645",
   operatingHours: "Mon - Sat • 9:00 AM - 8:00 PM IST",
-  location: "India",
+  location: "New Delhi, India",
   pdfProfilePath: "/assets/docs/OpenITSolutions_Company_Profile.pdf",
 } as const;
 

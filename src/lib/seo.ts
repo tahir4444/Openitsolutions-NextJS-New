@@ -212,6 +212,9 @@ export function getGlobalJsonLd() {
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
+      addressLocality: "New Delhi",
+      addressRegion: "Delhi",
+      postalCode: "110080",
       addressCountry: "IN",
     },
     areaServed: ["IN", "US", "AE", "GB", "Worldwide"],

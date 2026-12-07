@@ -252,11 +252,9 @@ export default function Header({
           {variant === "portfolio" && (
             <nav className="nav-menu">
               <Link href="/" className="nav-link">&larr; Home</Link>
-              <Link href="/profile#overview" className="nav-link">Overview</Link>
-              <Link href="/#pos-ecosystem" className="nav-link">POS Systems</Link>
               <Link href="/#services" className="nav-link">Services</Link>
+              <Link href="/#pos-ecosystem" className="nav-link">POS Systems</Link>
               <Link href="/portfolio" className="nav-link active">Portfolio</Link>
-              <a href="#testimonials" className="nav-link">Testimonials</a>
               <Link href="/profile" className="nav-link">Company Profile</Link>
               <a href="#contact" className="nav-link">Contact</a>
             </nav>
@@ -288,7 +286,7 @@ export default function Header({
               </a>
             )}
 
-            {variant !== "home" && (
+            {variant === "profile" && (
               <a
                 href={SITE_CONFIG.pdfProfilePath}
                 download="OpenITSolutions_Company_Profile.pdf"
@@ -301,7 +299,7 @@ export default function Header({
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span>{variant === "portfolio" ? "Profile PDF" : "Download PDF"}</span>
+                <span>Download PDF</span>
               </a>
             )}
 

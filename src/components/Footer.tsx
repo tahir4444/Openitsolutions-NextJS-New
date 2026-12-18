@@ -37,15 +37,21 @@ export default function Footer({ variant = "home" }: FooterProps) {
                 Magento 2 &amp; WooCommerce e-commerce, reactive web portals, and cross-platform
                 mobile apps.
               </p>
-              <div style={{ fontSize: "0.85rem", color: "#94a3b8" }}>
-                Direct Contact:{" "}
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  style={{ color: "var(--accent-blue)", fontWeight: 600 }}
-                >
-                  {SITE_CONFIG.email}
-                </a>
-              </div>
+              <address style={{ fontStyle: "normal", fontSize: "0.85rem", color: "#94a3b8", lineHeight: 1.6 }}>
+                <div>{SITE_CONFIG.fullAddress}</div>
+                <div style={{ marginTop: 4 }}>
+                  GSTIN: {SITE_CONFIG.gstin} &bull; Udyam: {SITE_CONFIG.udyam}
+                </div>
+                <div style={{ marginTop: 4 }}>
+                  Direct Contact:{" "}
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    style={{ color: "var(--accent-blue)", fontWeight: 600 }}
+                  >
+                    {SITE_CONFIG.email}
+                  </a>
+                </div>
+              </address>
             </div>
 
             <div className="footer-col">
@@ -152,12 +158,18 @@ export default function Footer({ variant = "home" }: FooterProps) {
                 Corporate technical capabilities, enterprise case studies, and engineering
                 benchmarks for prospective clients and partners.
               </p>
-              <div style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
-                Direct Contact:{" "}
-                <a href={`mailto:${SITE_CONFIG.email}`} style={{ color: "var(--accent-cyan)" }}>
-                  {SITE_CONFIG.email}
-                </a>
-              </div>
+              <address style={{ fontStyle: "normal", fontSize: "0.85rem", color: "var(--text-muted)", lineHeight: 1.6 }}>
+                <div>{SITE_CONFIG.fullAddress}</div>
+                <div style={{ marginTop: 4 }}>
+                  GSTIN: {SITE_CONFIG.gstin} &bull; Udyam: {SITE_CONFIG.udyam}
+                </div>
+                <div style={{ marginTop: 4 }}>
+                  Direct Contact:{" "}
+                  <a href={`mailto:${SITE_CONFIG.email}`} style={{ color: "var(--accent-cyan)" }}>
+                    {SITE_CONFIG.email}
+                  </a>
+                </div>
+              </address>
             </div>
 
             <div>
@@ -342,9 +354,12 @@ export default function Footer({ variant = "home" }: FooterProps) {
                   {SITE_CONFIG.phone}
                 </a>
               </span>
-              <span style={{ color: "#94a3b8", fontSize: "0.88rem" }}>
-                Engineering Headquarters: {SITE_CONFIG.location}
-              </span>
+              <address style={{ fontStyle: "normal", color: "#94a3b8", fontSize: "0.88rem", lineHeight: 1.55 }}>
+                <div>Head Office: {SITE_CONFIG.fullAddress}</div>
+                <div style={{ marginTop: 4, fontSize: "0.82rem" }}>
+                  GSTIN: {SITE_CONFIG.gstin} &bull; Udyam: {SITE_CONFIG.udyam}
+                </div>
+              </address>
               <a
                 href={waUrl}
                 target="_blank"

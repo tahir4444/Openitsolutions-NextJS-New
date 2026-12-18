@@ -7,7 +7,15 @@ export const SITE_CONFIG = {
   phoneHref: "tel:+919212142645",
   whatsappBase: "https://wa.me/919212142645",
   operatingHours: "Mon - Sat • 9:00 AM - 8:00 PM IST",
-  location: "New Delhi, India",
+  location: "Sangam Vihar, New Delhi - 110062, India",
+  streetAddress: "House No. 281/D, Gali No-8, G-1 Block, Sangam Vihar",
+  addressLocality: "New Delhi",
+  addressRegion: "Delhi",
+  postalCode: "110062",
+  addressCountry: "IN",
+  fullAddress: "House No. 281/D, Gali No-8, G-1 Block, Sangam Vihar, New Delhi, South Delhi, Delhi - 110062, India",
+  gstin: "07CIZPA8822R1Z8",
+  udyam: "UDYAM-DL-08-0144664",
   pdfProfilePath: "/assets/docs/OpenITSolutions_Company_Profile.pdf",
 } as const;
 

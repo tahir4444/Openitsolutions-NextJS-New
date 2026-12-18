@@ -34,6 +34,8 @@ const PAGE_METADATA: Record<PageKey, PageMetaConfig> = {
       "Headless CMS Development",
       "POS Systems",
       "Point of Sale Software",
+      "WhatsApp Business API Automation",
+      "Workflow Automation",
       "Cloud Software Development",
       "Open IT Solutions",
       "openitsolutions.in",

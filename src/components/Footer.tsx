@@ -298,6 +298,7 @@ export default function Footer({ variant = "home" }: FooterProps) {
               <Link href="/ecommerce-development">E-Commerce Platforms</Link>
               <Link href="/#services">Headless CMS Solutions</Link>
               <Link href="/pos-software">Smart Point of Sale (POS)</Link>
+              <Link href="/#services">WhatsApp &amp; AI Automations</Link>
               <Link href="/#services">Cloud &amp; DevOps</Link>
             </div>
           </div>

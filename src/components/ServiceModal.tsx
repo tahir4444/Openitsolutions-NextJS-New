@@ -9,7 +9,8 @@ export type ServiceKey =
   | "ecommerce"
   | "cms"
   | "pos"
-  | "cloud";
+  | "cloud"
+  | "automation";
 
 const SERVICE_PAGE_LINKS: Record<ServiceKey, { href: string; label: string }> = {
   web: { href: "/custom-software", label: "Custom Software Page" },
@@ -18,6 +19,7 @@ const SERVICE_PAGE_LINKS: Record<ServiceKey, { href: string; label: string }> = 
   cms: { href: "/custom-software", label: "Custom Software Page" },
   pos: { href: "/pos-software", label: "POS Systems Page" },
   cloud: { href: "/custom-software", label: "Cloud & Software Page" },
+  automation: { href: "/custom-software", label: "Automation & Custom Software" },
 };
 
 interface ServiceDetail {
@@ -218,6 +220,27 @@ const SERVICE_DETAILS: Record<ServiceKey, ServiceDetail> = {
           <li>Automated Zero-Downtime CI/CD deployment pipelines (GitHub Actions, GitLab CI)</li>
           <li>Database high-availability replication, auto-failover, and automated off-site backups</li>
           <li>Security hardening, SSL/TLS enforcement, DDoS mitigation, and Cloudflare WAF setup</li>
+        </ul>
+      </>
+    ),
+  },
+  automation: {
+    title: "WhatsApp & Business Workflow Automations",
+    content: (
+      <>
+        <p style={{ marginBottom: 16, color: "#64748b", fontSize: "1rem", lineHeight: 1.6 }}>
+          End-to-end WhatsApp Cloud API automations, AI customer support bots, and real-time
+          workflow pipelines that eliminate manual tasks and boost repeat sales.
+        </p>
+        <h5 style={{ color: "#0284c7", marginBottom: 8, fontSize: "0.95rem" }}>
+          Key Engineering Deliverables:
+        </h5>
+        <ul style={{ marginBottom: 20, paddingLeft: 20, color: "#0f172a", fontSize: "0.9rem", lineHeight: 1.8 }}>
+          <li>Official WhatsApp Business Cloud API &amp; verified template messaging</li>
+          <li>Automated POS/e-commerce order alerts, PDF GST invoices &amp; payment reminders</li>
+          <li>AI-powered WhatsApp chatbots for 24/7 order tracking &amp; lead qualification</li>
+          <li>Webhook &amp; CRM workflow orchestration (Node.js, n8n, Google Sheets, Razorpay/UPI)</li>
+          <li>Automated customer retention, review requests &amp; loyalty campaigns</li>
         </ul>
       </>
     ),

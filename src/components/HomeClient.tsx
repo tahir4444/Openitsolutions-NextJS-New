@@ -622,6 +622,59 @@ export default function HomeClient() {
                 </button>
               </div>
             </div>
+
+            {/* 7. WhatsApp & Workflow Automations */}
+            <div className="service-card glass-card">
+              <div className="service-top">
+                <div className="service-icon-wrap emerald">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  </svg>
+                </div>
+                <h3>WhatsApp &amp; Workflow Automations</h3>
+                <p>
+                  Official WhatsApp Business API bots, automated PDF GST invoice delivery, CRM
+                  webhooks, and AI-driven workflows that run your operations on autopilot.
+                </p>
+                <div className="service-features">
+                  <div className="service-feature-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>WhatsApp order alerts, OTPs &amp; instant PDF bills</span>
+                  </div>
+                  <div className="service-feature-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>AI chatbots for 24/7 booking, support &amp; lead capture</span>
+                  </div>
+                  <div className="service-feature-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>n8n, Node.js webhooks, CRM &amp; payment sync pipelines</span>
+                  </div>
+                </div>
+                <div className="tech-tags">
+                  <span className="tech-tag">WhatsApp API</span>
+                  <span className="tech-tag">n8n</span>
+                  <span className="tech-tag">Webhooks</span>
+                  <span className="tech-tag">AI Bots</span>
+                  <span className="tech-tag">Node.js</span>
+                </div>
+              </div>
+              <div className="service-card-footer">
+                <button
+                  type="button"
+                  className="card-link explore-service-btn"
+                  style={{ background: "none", border: "none", cursor: "pointer" }}
+                  onClick={() => setActiveServiceModal("automation")}
+                >
+                  <span>Explore Automations</span> &rarr;
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>

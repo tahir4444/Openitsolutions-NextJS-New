@@ -1100,6 +1100,10 @@ export default function HomeClient() {
                       <a href={SITE_CONFIG.phoneHref} style={{ color: "inherit" }}>
                         {SITE_CONFIG.phone}
                       </a>{" "}
+                      /{" "}
+                      <a href={SITE_CONFIG.secondaryPhoneHref} style={{ color: "inherit" }}>
+                        {SITE_CONFIG.secondaryPhone}
+                      </a>{" "}
                       &bull;{" "}
                       <a
                         href={waUrl}

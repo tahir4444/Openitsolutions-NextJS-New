@@ -952,16 +952,30 @@ export default function PortfolioClient() {
                       <span>Direct WhatsApp Hotline</span>
                       <h6>
                         <a href={waHotlineUrl} target="_blank" rel="noopener noreferrer">
-                          {SITE_CONFIG.phone} &bull;{" "}
-                          <span
-                            style={{
-                              color: "#16a34a",
-                              textDecoration: "underline",
-                              fontSize: "0.85rem",
-                            }}
-                          >
-                            Chat Now
-                          </span>
+                          {SITE_CONFIG.phone}
+                        </a>{" "}
+                        /{" "}
+                        <a
+                          href={`${SITE_CONFIG.secondaryWhatsappBase}?text=${encodeURIComponent(
+                            "Hello Open IT Solutions, I reviewed your Portfolio and would like to discuss a project"
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {SITE_CONFIG.secondaryPhone}
+                        </a>{" "}
+                        &bull;{" "}
+                        <a
+                          href={waHotlineUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            color: "#16a34a",
+                            textDecoration: "underline",
+                            fontSize: "0.85rem",
+                          }}
+                        >
+                          Chat Now
                         </a>
                       </h6>
                     </div>
@@ -976,7 +990,10 @@ export default function PortfolioClient() {
                     <div className="channel-content">
                       <span>Telephone Hotline</span>
                       <h6>
-                        <a href={SITE_CONFIG.phoneHref}>{SITE_CONFIG.phone}</a>
+                        <a href={SITE_CONFIG.phoneHref}>{SITE_CONFIG.phone}</a> /{" "}
+                        <a href={SITE_CONFIG.secondaryPhoneHref}>
+                          {SITE_CONFIG.secondaryPhone}
+                        </a>
                       </h6>
                     </div>
                   </div>

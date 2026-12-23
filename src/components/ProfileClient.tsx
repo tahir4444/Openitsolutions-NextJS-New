@@ -1098,7 +1098,10 @@ export default function ProfileClient() {
                     <div className="channel-content">
                       <span>Telephone Hotline</span>
                       <h6>
-                        <a href={SITE_CONFIG.phoneHref}>{SITE_CONFIG.phone}</a>
+                        <a href={SITE_CONFIG.phoneHref}>{SITE_CONFIG.phone}</a> /{" "}
+                        <a href={SITE_CONFIG.secondaryPhoneHref}>
+                          {SITE_CONFIG.secondaryPhone}
+                        </a>
                       </h6>
                     </div>
                   </div>

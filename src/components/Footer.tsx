@@ -353,6 +353,13 @@ export default function Footer({ variant = "home" }: FooterProps) {
                   style={{ color: "var(--accent-cyan)", fontWeight: 600 }}
                 >
                   {SITE_CONFIG.phone}
+                </a>{" "}
+                /{" "}
+                <a
+                  href={SITE_CONFIG.secondaryPhoneHref}
+                  style={{ color: "var(--accent-cyan)", fontWeight: 600 }}
+                >
+                  {SITE_CONFIG.secondaryPhone}
                 </a>
               </span>
               <address style={{ fontStyle: "normal", color: "#94a3b8", fontSize: "0.88rem", lineHeight: 1.55 }}>
